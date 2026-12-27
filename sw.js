@@ -3,7 +3,7 @@
    commandes, contacts prives ni aucune requete non-GET ou cross-origin.
    Strategie: network-first pour la coquille, repli cache hors ligne. */
 "use strict";
-var CACHE = "bravshop-shell-2026-12-26-2133";
+var CACHE = "bravshop-shell-2026-12-26-2147";
 var SHELL = [
   "./",
   "./index.html",
