@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BravShop — Admin</title><meta name="theme-color" content="#0b6e4f">
+<style>body{font-family:system-ui,sans-serif;background:#fff7e8;margin:0;padding:16px;color:#17211c}
+.card{background:#fff;border:1px solid #eadfc8;border-radius:16px;padding:14px;margin:10px 0}
+button{background:#0b6e4f;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;margin:2px}
+button.danger{background:#b42318}button.ghost{background:#e7f4ee;color:#0b6e4f}
+input{width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:12px;font-size:16px;margin:6px 0}
+.mut{color:#5b6b63}.hidden{display:none}</style></head><body>
+<h1>BravShop — Admin</h1>
+<p class="mut">Réservé à direction@bravdaf.com. Connexion par lien magique.</p>
+<div id="login" class="card"><input id="email" type="email" placeholder="direction@bravdaf.com">
+<button onclick="login()">Recevoir mon lien de connexion</button><p id="msg"></p></div>
+<div id="panel" class="hidden">
+<button class="ghost" onclick="loadAll()">Actualiser</button>
+<button class="ghost" onclick="logout()">Se déconnecter</button>
+<h2>Boutiques</h2><div id="shops"></div>
+<h2>Produits</h2><div id="products"></div>
+<h2>Commandes</h2><div id="orders"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var sb=window.supabase.createClient("https://pfpjeouewvuvfaedoafx.supabase.co","sb_publishable_vvBk57JKujLiuS8TNt0plw_m5-ubQjQ");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+async function login(){var e=document.getElementById("email").value.trim();
+ var r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});
+ document.getElementById("msg").textContent=r.error?r.error.message:"Lien envoyé à "+e+". Vérifie tes indésirables.";}
+async function logout(){await sb.auth.signOut();location.reload();}
+async function check(){var r=await sb.auth.getUser();var u=r.data?r.data.user:null;if(!u)return;
+ var a=await sb.rpc("is_bravshop_admin");
+ if(a.data!==true){document.getElementById("msg").textContent="Accès refusé : ce compte n'est pas admin BravShop.";return;}
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("panel").classList.remove("hidden");loadAll();}
+async function act(table,id,patch,del){
+ if(del&&!confirm("Supprimer définitivement ?"))return;
+ var r=del?await sb.from(table).delete().eq("id",id):await sb.from(table).update(patch).eq("id",id);
+ if(r.error)alert(r.error.message);loadAll();}
+window.act=act;
+async function loadAll(){
+ var s=await sb.from("bravshop_shops").select("*").order("created_at",{ascending:false});
+ document.getElementById("shops").innerHTML=(s.data||[]).map(function(x){
+  return '<div class="card"><strong>'+esc(x.name)+"</strong> · "+esc(x.owner_name)+" · "+esc(x.activity)+"<br>"+
+  esc(x.city)+", "+esc(x.country)+" · WhatsApp "+esc(x.whatsapp)+"<br><span class='mut'>"+esc(x.contact_email)+" · "+
+  esc(x.status)+" · "+esc(x.subscription_status)+" · essai jusqu'au "+new Date(x.trial_ends_at).toLocaleDateString()+"</span><br>"+
+  '<button onclick="act(\'bravshop_shops\',\''+x.id+'\',{status:\''+(x.status==="visible"?"hidden":"visible")+'\'})">'+(x.status==="visible"?"Masquer":"Afficher")+"</button>"+
+  '<button class="danger" onclick="act(\'bravshop_shops\',\''+x.id+'\',null,true)">Supprimer</button></div>';}).join("")||"<p>Aucune boutique.</p>";
+ var p=await sb.from("bravshop_products").select("*").order("created_at",{ascending:false});
+ document.getElementById("products").innerHTML=(p.data||[]).map(function(x){
+  return '<div class="card"><strong>'+esc(x.name)+"</strong> · "+esc(x.price)+" "+esc(x.currency)+
+  " <span class='mut'>"+esc(x.status)+"</span><br>"+
+  '<button onclick="act(\'bravshop_products\',\''+x.id+'\',{status:\''+(x.status==="visible"?"hidden":"visible")+'\'})">'+(x.status==="visible"?"Masquer":"Afficher")+"</button>"+
+  '<button class="danger" onclick="act(\'bravshop_products\',\''+x.id+'\',null,true)">Supprimer</button></div>';}).join("")||"<p>Aucun produit.</p>";
+ var o=await sb.from("bravshop_orders").select("*").order("created_at",{ascending:false});
+ document.getElementById("orders").innerHTML=(o.data||[]).map(function(x){
+  return '<div class="card"><strong>'+esc(x.product_name)+"</strong> × "+esc(x.qty)+" · "+esc(x.total)+" "+esc(x.currency)+
+  "<br>"+esc(x.buyer_name)+" · "+esc(x.buyer_phone)+" · "+esc(x.buyer_email)+
+  "<br><span class='mut'>"+esc(x.status)+" · "+new Date(x.created_at).toLocaleString()+"</span></div>";}).join("")||"<p>Aucune commande.</p>";
+}
+check();sb.auth.onAuthStateChange(check);
+</script></body></html>

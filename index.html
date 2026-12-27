@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="bravshop-version" content="2026-12-26-2113">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BravShop — Ta boutique en ligne, partout dans le monde</title>
+<meta name="description" content="BravShop : tout commerçant, cultivateur, éleveur ou artisan crée sa boutique en ligne en un clic et vend partout dans le monde. Essai 3 mois, puis abonnement mensuel.">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BravShop">
+<style>
+:root{--green:#0b6e4f;--dark:#12352a;--cream:#fff7e8;--orange:#f59e0b;--mut:#5b6b63}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:#17211c}
+header{position:sticky;top:0;background:#fffdf7;border-bottom:1px solid #eadfc8;z-index:20;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.logo{font-size:26px;font-weight:900;color:var(--dark);margin-right:auto}.logo b{color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav button,.pill{background:#e7f4ee;color:var(--green);border:0;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:15px}
+main{max-width:1080px;margin:auto;padding:16px 14px 60px}
+.hero{background:linear-gradient(135deg,#0b6e4f,#12352a);color:#fff;border-radius:22px;padding:28px 22px;margin:8px 0 18px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,44px);line-height:1.1}.hero p{font-size:18px;line-height:1.45}
+.btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;font-size:16px;cursor:pointer}
+.btn.alt{background:var(--orange);color:#231600}.btn.ghost{background:#e7f4ee;color:var(--green)}
+section{scroll-margin-top:110px;margin:26px 0}h2{font-size:26px;color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #eadfc8;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#eee}
+.price{font-size:22px;font-weight:900;color:var(--green)}.mut{color:var(--mut)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:12px;font-size:16px;margin:4px 0 12px;background:#fff}
+label{font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.hidden{display:none!important}.msg{background:#e7f4ee;border-radius:12px;padding:12px;margin:10px 0;white-space:pre-wrap}
+.err{background:#fdecec}.check{display:flex;gap:10px;align-items:flex-start;font-weight:600}.check input{width:auto;margin-top:4px}
+dialog{border:0;border-radius:18px;max-width:640px;width:92%;padding:22px}dialog::backdrop{background:rgba(0,0,0,.45)}
+footer{padding:24px 14px;text-align:center;color:var(--mut)}
+</style>
+<script>
+/* Boutons principaux définis tôt, indépendants de Supabase. */
+function goTo(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"});}
+function setLang(l){window.BS_LANG=l;try{localStorage.setItem("bravshop-lang",l);}catch(e){}
+ document.documentElement.lang=l;
+ document.querySelectorAll("[data-fr]").forEach(function(e){e.textContent=l==="en"?e.getAttribute("data-en"):e.getAttribute("data-fr");});
+ if(window.bsRender)window.bsRender();}
+</script>
+</head><body>
+<header>
+ <div class="logo">Brav<b>Shop</b></div>
+ <nav>
+  <button onclick="goTo('boutiques')" data-fr="Boutiques" data-en="Shops">Boutiques</button>
+  <button onclick="goTo('produits')" data-fr="Produits" data-en="Products">Produits</button>
+  <button onclick="goTo('creer')" data-fr="Créer ma boutique" data-en="Create my shop">Créer ma boutique</button>
+  <button onclick="goTo('compte')" data-fr="Mon compte" data-en="My account">Mon compte</button>
+  <button onclick="setLang(window.BS_LANG==='en'?'fr':'en')">FR | EN</button>
+ </nav>
+</header>
+<main>
+ <div class="hero">
+  <h1 data-fr="Ta boutique en ligne, en un clic, partout dans le monde." data-en="Your online shop, in one click, anywhere in the world.">Ta boutique en ligne, en un clic, partout dans le monde.</h1>
+  <p data-fr="Cultivateur, éleveur, cacaoyer, commerçant ou artisan : crée ta vitrine en ligne à moindre coût qu'un loyer de boutique physique, téléverse les images de tes produits et trouve des clients partout. Essai gratuit 3 mois, puis abonnement mensuel, comme ton loyer de boutique en ligne." data-en="Farmer, breeder, cocoa grower, merchant or artisan: create your online storefront for far less than physical shop rent, upload your product photos and find customers everywhere. Free 3-month trial, then a monthly subscription, like rent for your online shop.">Cultivateur, éleveur, cacaoyer, commerçant ou artisan : crée ta vitrine en ligne à moindre coût qu'un loyer de boutique physique, téléverse les images de tes produits et trouve des clients partout. Essai gratuit 3 mois, puis abonnement mensuel, comme ton loyer de boutique en ligne.</p>
+  <p data-fr="Chaque commerçant est identifiable, et l'argent d'un article commandé ou acheté va directement au commerçant. BravdAF ne détient pas les fonds." data-en="Every merchant is identifiable, and money for an ordered or purchased item goes directly to the merchant. BravdAF does not hold funds.">Chaque commerçant est identifiable, et l'argent d'un article commandé ou acheté va directement au commerçant. BravdAF ne détient pas les fonds.</p>
+  <button class="btn alt" onclick="goTo('creer')" data-fr="Créer ma boutique" data-en="Create my shop">Créer ma boutique</button>
+  <button class="btn ghost" onclick="goTo('produits')" data-fr="Voir les produits" data-en="Browse products">Voir les produits</button>
+ </div>
+
+ <div id="pwaInstallBox" class="card">
+  <strong data-fr="Installer l'application BravShop" data-en="Install the BravShop app">Installer l'application BravShop</strong>
+  <p class="mut" id="pwaHelp" data-fr="Sur Android : touche Installer. Sur iPhone : Partager, puis « Sur l'écran d'accueil »." data-en="On Android: tap Install. On iPhone: Share, then “Add to Home Screen”.">Sur Android : touche Installer. Sur iPhone : Partager, puis « Sur l'écran d'accueil ».</p>
+  <button class="btn" id="pwaInstallBtn" data-fr="Installer l'application" data-en="Install the app">Installer l'application</button>
+ </div>
+
+ <section id="boutiques"><h2 data-fr="Boutiques" data-en="Shops">Boutiques</h2>
+  <input id="searchShop" type="search" placeholder="Rechercher une boutique, une activité, une ville…" oninput="bsRender()">
+  <div id="shopGrid" class="grid"><p class="mut">Chargement…</p></div>
+ </section>
+
+ <section id="produits"><h2 data-fr="Produits" data-en="Products">Produits</h2>
+  <input id="searchProduct" type="search" placeholder="Rechercher un produit…" oninput="bsRender()">
+  <div id="productGrid" class="grid"><p class="mut">Chargement…</p></div>
+ </section>
+
+ <section id="compte" class="card"><h2 data-fr="Mon compte" data-en="My account">Mon compte</h2>
+  <p data-fr="Connexion par lien magique, sans mot de passe. Le lien crée ton compte et te connecte." data-en="Magic-link sign-in, no password. The link creates your account and signs you in.">Connexion par lien magique, sans mot de passe. Le lien crée ton compte et te connecte.</p>
+  <div id="authMsg" class="msg hidden"></div>
+  <label data-fr="Courriel" data-en="Email">Courriel</label>
+  <input id="authEmail" type="email" autocomplete="email" placeholder="toi@exemple.com">
+  <button class="btn" onclick="bsLogin()" data-fr="Créer mon compte / Recevoir mon lien de connexion" data-en="Create my account / Email me my sign-in link">Créer mon compte / Recevoir mon lien de connexion</button>
+  <button class="btn ghost hidden" id="logoutBtn" onclick="bsLogout()" data-fr="Se déconnecter" data-en="Sign out">Se déconnecter</button>
+  <div id="myOrders"></div>
+ </section>
+
+ <section id="creer" class="card"><h2 data-fr="Créer ma boutique" data-en="Create my shop">Créer ma boutique</h2>
+  <p data-fr="Essai gratuit 3 mois, puis abonnement mensuel. Publication immédiate. Ton nom, ton activité, ta ville et ton WhatsApp seront publics : chaque commerçant est identifiable." data-en="Free 3-month trial, then a monthly subscription. Published immediately. Your name, activity, city and WhatsApp will be public: every merchant is identifiable.">Essai gratuit 3 mois, puis abonnement mensuel. Publication immédiate. Ton nom, ton activité, ta ville et ton WhatsApp seront publics : chaque commerçant est identifiable.</p>
+  <div id="shopMsg" class="msg hidden"></div>
+  <div class="row"><div><label data-fr="Ton nom complet" data-en="Your full name">Ton nom complet</label><input id="sOwner"></div>
+  <div><label data-fr="Nom de la boutique" data-en="Shop name">Nom de la boutique</label><input id="sName"></div></div>
+  <div class="row"><div><label data-fr="Activité (cultivateur, éleveur, cacaoyer…)" data-en="Activity (farmer, breeder, cocoa grower…)">Activité (cultivateur, éleveur, cacaoyer…)</label><input id="sActivity"></div>
+  <div><label>WhatsApp</label><input id="sWhatsapp" type="tel" placeholder="+237 6xx xxx xxx"></div></div>
+  <div class="row"><div><label data-fr="Ville" data-en="City">Ville</label><input id="sCity"></div>
+  <div><label data-fr="Pays" data-en="Country">Pays</label><input id="sCountry"></div></div>
+  <label>Description</label><textarea id="sDesc" rows="3"></textarea>
+  <label data-fr="Comment tes clients te paient directement" data-en="How customers pay you directly">Comment tes clients te paient directement</label>
+  <input id="sPayMethod" placeholder="Ex. Mobile Money MTN +237…, Orange Money, virement, espèces à la livraison">
+  <p class="mut" data-fr="Ce moyen de paiement sera affiché au client à la commande. L'argent va directement à toi." data-en="This payment method will be shown to the customer at checkout. The money goes directly to you.">Ce moyen de paiement sera affiché au client à la commande. L'argent va directement à toi.</p>
+  <label data-fr="Lien de paiement (optionnel)" data-en="Payment link (optional)">Lien de paiement (optionnel)</label>
+  <input id="sPayLink" type="url" placeholder="https://…">
+  <label data-fr="Logo de la boutique (optionnel, JPG/PNG/WebP, 5 Mo max)" data-en="Shop logo (optional, JPG/PNG/WebP, 5 MB max)">Logo de la boutique (optionnel, JPG/PNG/WebP, 5 Mo max)</label>
+  <input id="sLogo" type="file" accept="image/jpeg,image/png,image/webp">
+  <p><a href="#" onclick="document.getElementById('policyDlg').showModal();return false" data-fr="Règles BravShop" data-en="BravShop rules">Règles BravShop</a></p>
+  <label class="check"><input type="checkbox" id="sAccept"><span data-fr="J'accepte les règles : produits réels et légaux, prix honnêtes, je suis responsable de mes ventes et de la livraison." data-en="I accept the rules: real and legal products, honest prices, I am responsible for my sales and delivery.">J'accepte les règles : produits réels et légaux, prix honnêtes, je suis responsable de mes ventes et de la livraison.</span></label>
+  <p><button class="btn" onclick="bsCreateShop()" data-fr="Publier ma boutique" data-en="Publish my shop">Publier ma boutique</button></p>
+  <div id="myShop"></div>
+ </section>
+
+ <section id="ajouter-produit" class="card hidden"><h2 data-fr="Ajouter un produit" data-en="Add a product">Ajouter un produit</h2>
+  <div id="prodMsg" class="msg hidden"></div>
+  <label data-fr="Nom du produit" data-en="Product name">Nom du produit</label><input id="pName">
+  <label>Description</label><textarea id="pDesc" rows="3"></textarea>
+  <div class="row"><div><label data-fr="Prix" data-en="Price">Prix</label><input id="pPrice" type="number" min="0" step="0.01"></div>
+  <div><label data-fr="Devise" data-en="Currency">Devise</label>
+   <select id="pCurrency"><option>CAD</option><option>XAF</option><option>USD</option><option>EUR</option></select></div></div>
+  <label data-fr="Unité (kg, sac, pièce… optionnel)" data-en="Unit (kg, bag, piece… optional)">Unité (kg, sac, pièce… optionnel)</label><input id="pUnit">
+  <label data-fr="Image du produit (JPG/PNG/WebP, 5 Mo max)" data-en="Product image (JPG/PNG/WebP, 5 MB max)">Image du produit (JPG/PNG/WebP, 5 Mo max)</label>
+  <input id="pImage" type="file" accept="image/jpeg,image/png,image/webp">
+  <label class="check"><input type="checkbox" id="pAccept"><span data-fr="Produit réel, légal, image fidèle au produit." data-en="Real, legal product, image true to the product.">Produit réel, légal, image fidèle au produit.</span></label>
+  <p><button class="btn" onclick="bsAddProduct()" data-fr="Publier le produit" data-en="Publish the product">Publier le produit</button></p>
+ </section>
+</main>
+<footer>BravShop — BravdAF Inc. · <a href="admin.html">Admin</a></footer>
+
+<dialog id="orderDlg"><h3 id="oTitle"></h3><div id="oBody"></div>
+ <label data-fr="Ton nom complet" data-en="Your full name">Ton nom complet</label><input id="oName">
+ <label data-fr="Ton téléphone / WhatsApp" data-en="Your phone / WhatsApp">Ton téléphone / WhatsApp</label><input id="oPhone" type="tel">
+ <label data-fr="Quantité" data-en="Quantity">Quantité</label><input id="oQty" type="number" min="1" step="1" value="1">
+ <label>Message</label><textarea id="oMessage" rows="2"></textarea>
+ <div id="oMsg" class="msg hidden"></div>
+ <button class="btn" onclick="bsOrder()" data-fr="Commander" data-en="Order">Commander</button>
+ <button class="btn ghost" onclick="document.getElementById('orderDlg').close()" data-fr="Fermer" data-en="Close">Fermer</button>
+</dialog>
+
+<dialog id="policyDlg"><h3 data-fr="Règles BravShop" data-en="BravShop rules">Règles BravShop</h3>
+ <p data-fr="BravShop met en contact commerçants identifiables et clients. Le paiement va directement au commerçant par le moyen affiché à la commande ; BravdAF ne détient pas les fonds et n'est pas partie à la vente. Le commerçant est responsable de ses produits, prix, livraison et obligations légales et fiscales. Produits illégaux, contrefaits ou trompeurs interdits : boutique ou produit masqué ou supprimé par l'administration. Essai 3 mois, puis abonnement mensuel." data-en="BravShop connects identifiable merchants and customers. Payment goes directly to the merchant by the method shown at checkout; BravdAF does not hold funds and is not a party to the sale. The merchant is responsible for products, prices, delivery and legal and tax obligations. Illegal, counterfeit or deceptive products are forbidden: shop or product may be hidden or deleted by admin. 3-month trial, then a monthly subscription.">BravShop met en contact commerçants identifiables et clients. Le paiement va directement au commerçant par le moyen affiché à la commande ; BravdAF ne détient pas les fonds et n'est pas partie à la vente. Le commerçant est responsable de ses produits, prix, livraison et obligations légales et fiscales. Produits illégaux, contrefaits ou trompeurs interdits : boutique ou produit masqué ou supprimé par l'administration. Essai 3 mois, puis abonnement mensuel.</p>
+ <button class="btn" onclick="document.getElementById('policyDlg').close()" data-fr="Fermer" data-en="Close">Fermer</button>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SB_URL="https://pfpjeouewvuvfaedoafx.supabase.co";
+var SB_KEY="sb_publishable_vvBk57JKujLiuS8TNt0plw_m5-ubQjQ";
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+window.BS_LANG=localStorage.getItem("bravshop-lang")||"fr";
+var user=null,myShop=null,shops=[],products=[],orderProduct=null;
+function t(fr,en){return window.BS_LANG==="en"?en:fr;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function msg(id,text,err){var e=document.getElementById(id);e.textContent=text;e.classList.remove("hidden");e.classList.toggle("err",!!err);e.scrollIntoView({behavior:"smooth",block:"center"});}
+function money(p,c){return Number(p).toLocaleString(window.BS_LANG==="en"?"en-CA":"fr-CA",{minimumFractionDigits:2})+" "+esc(c);}
+function waLink(n){return "https://wa.me/"+String(n||"").replace(/[^0-9]/g,"");}
+async function load(){
+ var a=await sb.from("bravshop_shops_public").select("*").order("created_at",{ascending:false});
+ var b=await sb.from("bravshop_products_public").select("*").order("created_at",{ascending:false});
+ shops=a.data||[];products=b.data||[];
+ if(a.error||b.error){document.getElementById("shopGrid").innerHTML='<p class="mut">'+esc(t("Boutiques bientôt disponibles.","Shops coming soon."))+"</p>";}
+ bsRender();
+}
+window.bsRender=function(){
+ var qs=(document.getElementById("searchShop").value||"").toLowerCase();
+ var qp=(document.getElementById("searchProduct").value||"").toLowerCase();
+ var sl=shops.filter(function(s){return JSON.stringify(s).toLowerCase().indexOf(qs)>-1;});
+ document.getElementById("shopGrid").innerHTML=sl.length?sl.map(function(s){
+  return '<article class="card">'+(s.logo_url?'<img src="'+esc(s.logo_url)+'" alt="">':"")+
+  "<h3>"+esc(s.name)+"</h3><p><strong>"+esc(s.owner_name)+"</strong> · "+esc(s.activity)+"<br>"+esc(s.city)+", "+esc(s.country)+"</p>"+
+  (s.description?"<p>"+esc(s.description)+"</p>":"")+
+  '<p><a class="btn ghost" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+waLink(s.whatsapp)+'">WhatsApp</a></p></article>';
+ }).join(""):'<p class="mut">'+esc(t("Aucune boutique pour le moment. Sois le premier !","No shops yet. Be the first!"))+"</p>";
+ var pl=products.filter(function(p){return JSON.stringify(p).toLowerCase().indexOf(qp)>-1;});
+ document.getElementById("productGrid").innerHTML=pl.length?pl.map(function(p,i){
+  return '<article class="card">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':"")+
+  "<h3>"+esc(p.name)+"</h3><p class='price'>"+money(p.price,p.currency)+(p.unit?" / "+esc(p.unit):"")+"</p>"+
+  (p.description?"<p>"+esc(p.description)+"</p>":"")+
+  "<p class='mut'>"+esc(p.shop_name)+" · "+esc(p.city)+", "+esc(p.country)+"</p>"+
+  '<button class="btn" onclick="bsOpenOrder('+products.indexOf(p)+')">'+esc(t("Commander","Order"))+"</button></article>";
+ }).join(""):'<p class="mut">'+esc(t("Aucun produit pour le moment.","No products yet."))+"</p>";
+};
+async function refreshUser(){
+ var r=await sb.auth.getUser();user=r.data?r.data.user:null;
+ document.getElementById("logoutBtn").classList.toggle("hidden",!user);
+ if(user){
+  msg("authMsg",t("Ton compte est créé et tu es connecté : ","Your account is created and you are signed in: ")+user.email);
+  var s=await sb.from("bravshop_shops").select("*").eq("owner_id",user.id).maybeSingle();
+  myShop=s.data||null;
+  document.getElementById("ajouter-produit").classList.toggle("hidden",!myShop);
+  if(myShop)document.getElementById("myShop").innerHTML='<div class="msg">'+esc(t("Ta boutique : ","Your shop: ")+myShop.name+" · "+t("essai jusqu'au ","trial until ")+new Date(myShop.trial_ends_at).toLocaleDateString())+"</div>";
+  loadOrders();
+ }
+}
+async function loadOrders(){
+ if(!user)return;
+ var r=await sb.from("bravshop_orders").select("*").order("created_at",{ascending:false});
+ var list=r.data||[];
+ document.getElementById("myOrders").innerHTML=list.length?"<h3>"+esc(t("Mes commandes / commandes reçues","My orders / received orders"))+"</h3>"+list.map(function(o){
+  return '<div class="card"><strong>'+esc(o.product_name)+"</strong> × "+esc(o.qty)+" · "+money(o.total,o.currency)+
+  "<br>"+esc(o.buyer_name)+" · "+esc(o.buyer_phone)+"<br><span class='mut'>"+esc(o.status)+" · "+new Date(o.created_at).toLocaleString()+"</span>"+
+  (o.payment_method?"<br>"+esc(t("Paiement direct : ","Direct payment: ")+o.payment_method):"")+"</div>";
+ }).join(""):"";
+}
+window.bsLogin=async function(){
+ var email=document.getElementById("authEmail").value.trim();
+ if(!email){msg("authMsg",t("Entre ton courriel.","Enter your email."),true);return;}
+ var r=await sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.origin+location.pathname}});
+ if(r.error)msg("authMsg",r.error.message,true);
+ else msg("authMsg",t("Lien envoyé à ","Link sent to ")+email+t(". Vérifie aussi tes indésirables, puis clique le lien : il crée ton compte et te connecte.",". Check spam too, then click the link: it creates your account and signs you in."));
+};
+window.bsLogout=async function(){await sb.auth.signOut();user=null;myShop=null;location.reload();};
+function slugify(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,50)||"boutique";}
+async function uploadImage(input){
+ var f=input.files&&input.files[0];if(!f)return null;
+ if(f.size>5242880)throw new Error(t("Image trop lourde : 5 Mo maximum.","Image too large: 5 MB maximum."));
+ var path=user.id+"/"+Date.now()+"-"+f.name.replace(/[^A-Za-z0-9._-]/g,"-");
+ var r=await sb.storage.from("bravshop-images").upload(path,f);
+ if(r.error)throw r.error;
+ return sb.storage.from("bravshop-images").getPublicUrl(path).data.publicUrl;
+}
+window.bsCreateShop=async function(){
+ if(!user){msg("shopMsg",t("Connecte-toi d'abord dans Mon compte, puis reviens publier ta boutique.","Sign in first in My account, then come back to publish your shop."),true);goTo("compte");return;}
+ if(!document.getElementById("sAccept").checked){msg("shopMsg",t("Coche l'acceptation des règles.","Tick the rules acceptance."),true);return;}
+ try{
+  var logo=await uploadImage(document.getElementById("sLogo"));
+  var name=document.getElementById("sName").value.trim();
+  var row={owner_id:user.id,contact_email:user.email,
+   owner_name:document.getElementById("sOwner").value.trim(),name:name,
+   slug:slugify(name)+"-"+Math.random().toString(36).slice(2,7),
+   activity:document.getElementById("sActivity").value.trim(),
+   description:document.getElementById("sDesc").value.trim()||null,
+   city:document.getElementById("sCity").value.trim(),country:document.getElementById("sCountry").value.trim(),
+   whatsapp:document.getElementById("sWhatsapp").value.trim(),
+   payment_method:document.getElementById("sPayMethod").value.trim(),
+   payment_link:document.getElementById("sPayLink").value.trim()||null,logo_url:logo};
+  var r=await sb.from("bravshop_shops").insert(row).select().single();
+  if(r.error)throw r.error;
+  myShop=r.data;msg("shopMsg",t("Boutique publiée ! Essai gratuit 3 mois. Ajoute maintenant tes produits.","Shop published! Free 3-month trial. Now add your products."));
+  document.getElementById("ajouter-produit").classList.remove("hidden");goTo("ajouter-produit");load();
+ }catch(e){msg("shopMsg",e.message||String(e),true);}
+};
+window.bsAddProduct=async function(){
+ if(!user||!myShop){msg("prodMsg",t("Crée d'abord ta boutique.","Create your shop first."),true);return;}
+ if(!document.getElementById("pAccept").checked){msg("prodMsg",t("Coche la confirmation du produit.","Tick the product confirmation."),true);return;}
+ try{
+  var img=await uploadImage(document.getElementById("pImage"));
+  var r=await sb.from("bravshop_products").insert({shop_id:myShop.id,owner_id:user.id,
+   name:document.getElementById("pName").value.trim(),
+   description:document.getElementById("pDesc").value.trim()||null,
+   price:Number(document.getElementById("pPrice").value),
+   currency:document.getElementById("pCurrency").value,
+   unit:document.getElementById("pUnit").value.trim()||null,image_url:img}).select().single();
+  if(r.error)throw r.error;
+  msg("prodMsg",t("Produit publié ! Il est visible dans Produits.","Product published! It is visible under Products."));load();
+ }catch(e){msg("prodMsg",e.message||String(e),true);}
+};
+window.bsOpenOrder=function(i){
+ orderProduct=products[i];var p=orderProduct;
+ document.getElementById("oTitle").textContent=p.name+" — "+money(p.price,p.currency);
+ document.getElementById("oBody").innerHTML="<p>"+esc(p.shop_name)+" · "+esc(p.city)+", "+esc(p.country)+"</p>"+
+  "<p><strong>"+esc(t("Paiement direct au commerçant : ","Direct payment to the merchant: "))+"</strong>"+esc(p.payment_method||"")+"</p>"+
+  (p.payment_link?'<p><a target="_blank" rel="noopener" href="'+esc(p.payment_link)+'">'+esc(t("Lien de paiement du commerçant","Merchant payment link"))+"</a></p>":"")+
+  "<p class='mut'>"+esc(t("BravdAF ne détient pas les fonds. Commande enregistrée, puis paie le commerçant directement.","BravdAF does not hold funds. Order recorded, then pay the merchant directly."))+"</p>";
+ document.getElementById("orderDlg").showModal();
+};
+window.bsOrder=async function(){
+ if(!user){document.getElementById("orderDlg").close();msg("authMsg",t("Connecte-toi d'abord pour commander : le lien crée ton compte.","Sign in first to order: the link creates your account."),true);goTo("compte");return;}
+ var p=orderProduct,qty=Number(document.getElementById("oQty").value)||1;
+ var r=await sb.from("bravshop_orders").insert({shop_id:p.shop_id,product_id:p.id,shop_owner_id:p.owner_id,
+  buyer_id:user.id,buyer_name:document.getElementById("oName").value.trim(),
+  buyer_phone:document.getElementById("oPhone").value.trim(),buyer_email:user.email,
+  product_name:p.name,qty:qty,unit_price:p.price,total:qty*Number(p.price),currency:p.currency,
+  message:document.getElementById("oMessage").value.trim()||null,
+  payment_method:p.payment_method,payment_link:p.payment_link}).select().single();
+ if(r.error){msg("oMsg",r.error.message,true);return;}
+ msg("oMsg",t("Commande enregistrée ! Paie maintenant le commerçant directement : ","Order recorded! Now pay the merchant directly: ")+(p.payment_method||""));
+ loadOrders();
+};
+setLang(window.BS_LANG);load();refreshUser();
+sb.auth.onAuthStateChange(function(){refreshUser();});
+</script>
+<script>
+/* Mises à jour silencieuses : contrôle au chargement, 5 min, retour onglet/réseau.
+   Nouvelle version = rechargement silencieux une fois, caches vidés. */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
+  reg.update();setInterval(function(){reg.update();checkBsVersion();},300000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){reg.update();checkBsVersion();}});
+  window.addEventListener("online",function(){reg.update();checkBsVersion();});
+ }).catch(function(){});
+});}
+var bsVer=(document.querySelector('meta[name="bravshop-version"]')||{}).content;
+function bsReloadFresh(v){try{sessionStorage.setItem("bravshop-maj-tried",v);}catch(e){}
+ var go=function(){var u=new URL(location.href);u.searchParams.set("maj",v);location.replace(u.toString());};
+ if(window.caches&&caches.keys){caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x);}));}).then(go,go);}else go();}
+function checkBsVersion(){if(!navigator.onLine)return;
+ fetch("./index.html?maj-check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(tx){
+  var m=tx.match(/name="bravshop-version" content="([^"]+)"/);
+  if(m&&bsVer&&m[1]!==bsVer){var tried=null;try{tried=sessionStorage.getItem("bravshop-maj-tried");}catch(e){}
+   if(tried!==m[1])bsReloadFresh(m[1]);}
+ }).catch(function(){});}
+setTimeout(checkBsVersion,1500);
+/* Bouton installer toujours visible. */
+(function(){var btn=document.getElementById("pwaInstallBtn");var deferred=null;
+ var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+ if(standalone){document.getElementById("pwaInstallBox").hidden=true;return;}
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
+ btn.addEventListener("click",function(){
+  if(deferred){deferred.prompt();deferred=null;}
+  else document.getElementById("pwaHelp").scrollIntoView({behavior:"smooth",block:"center"});
+ });})();
+</script>
+</body></html>
